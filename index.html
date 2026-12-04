@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#8fd3ff" />
+    <meta name="description" content="Cloudhopper: steer a springy bun up an endless sky of clouds, balloons and stars. How high can you bounce?" />
+    <meta property="og:title" content="Cloudhopper" />
+    <meta property="og:description" content="A springy bun, an endless sky, and clouds all the way up." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Cloudhopper</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div class="hud" id="hud" hidden>
+      <div class="pill big"><b id="height">0</b><small>m</small></div>
+      <div class="pill"><span class="star-i">★</span><b id="stars">0</b></div>
+      <div class="pill dim" id="best"></div>
+      <button class="pill btn-pause" id="pause" type="button" aria-label="Pause">❚❚</button>
+    </div>
+    <div class="hint" id="hint" hidden>Tap or press Space to bounce</div>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Cloud<span>hopper</span></h1>
+        <p class="tag">Bounce a springy bun up the endless sky. Don't fall!</p>
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="buns-btn" type="button">Buns <span id="buns-count"></span></button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="buns" hidden>
+      <div class="panel wide">
+        <div class="panel-head"><button class="btn ghost" id="buns-back" type="button">← Back</button><h2>Buns</h2></div>
+        <p class="tag">Climb higher to bake new buns. Pick the one you want to bounce with.</p>
+        <div class="level-grid" id="bun-grid"></div>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li>Your bun bounces by itself every time it lands on a cloud. Tap or press Space for the first bounce.</li>
+          <li><b>Steer</b>: hold the left or right side of the screen, or use ← → / A D. Go off one side and you come back on the other.</li>
+          <li>Fall below the screen and the run is over. Climb as high as you can!</li>
+          <li><b>Puffy</b> clouds break after one bounce. <b>Drifting</b> clouds slide side to side. A <b>spring leaf</b> launches you sky-high.</li>
+          <li>Grab <b>★ stars</b> (+10) and <b>balloons</b> (a free float up). Grumpy <b>storm clouds</b> zap you, unless you land right on top.</li>
+          <li>P or Esc pauses.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="paused" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="btn primary" id="resume" type="button">Resume</button>
+        <button class="btn" id="restart" type="button">Restart</button>
+        <button class="btn" id="quit" type="button">Main menu</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">Oops!</h2>
+        <p class="end-score" id="end-score"></p>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Bounce again</button>
+        <button class="btn" id="end-secondary" type="button">Menu</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
