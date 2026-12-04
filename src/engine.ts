@@ -57,6 +57,8 @@ export class Sky {
   events: Event[] = [];
   private r: () => number;
   private nextId = 1;
+  private lastLand = -1;
+  private streak = 0;
   private genY = 0;           // y of the last chain cloud generated
   private lastX = W / 2;
 
@@ -104,8 +106,8 @@ export class Sky {
       }
       if (m > 380 && this.r() < 0.12 + 0.18 * d) {          // storm cloud, kept clear of the path
         const sy = mid - 10;
-        const near = this.plats.filter(q => q.kind !== 'storm' && q.y > sy - 60 && q.y < sy + 280).map(q => q.x);
-        const sx = this.clearX([x, this.lastX, ...near], 105);
+        const near = this.plats.filter(q => q.kind !== 'storm' && q.y > sy - 60 && q.y < sy + 235);
+        const sx = this.clearX([x, this.lastX, ...near.filter(q => q.chain).map(q => q.x)], 90, near.filter(q => !q.chain).map(q => q.x), 60);
         if (sx !== null) this.plats.push({ id: this.nextId++, x: sx, y: sy, w: 54, kind: 'storm', vx: 0, broken: 0, spring: false, chain: false });
       }
       if (this.r() < 0.28) this.items.push({ id: this.nextId++, x: mod(x + (this.r() - 0.5) * 30), y: y - 34 - this.r() * 50, kind: 'star', taken: false });
@@ -114,10 +116,10 @@ export class Sky {
     }
   }
   /** An x at least `gap` away (wrapped) from all of `avoid`, or null. */
-  private clearX(avoid: number[], gap: number) {
-    for (let t = 0; t < 12; t++) {
+  private clearX(avoid: number[], gap: number, soft: number[] = [], softGap = 0) {
+    for (let t = 0; t < 30; t++) {
       const x = this.r() * W;
-      if (avoid.every(a => Math.abs(wrapDx(a, x)) >= gap)) return x;
+      if (avoid.every(a => Math.abs(wrapDx(a, x)) >= gap) && soft.every(a => Math.abs(wrapDx(a, x)) >= softGap)) return x;
     }
     return null;
   }
@@ -190,6 +192,10 @@ export class Sky {
     if (p.spring) { this.vy = SPRING; this.events.push('spring'); }
     else { this.vy = BOUNCE; this.events.push(p.kind === 'puff' ? 'puff' : 'bounce'); }
     if (p.kind === 'puff') p.broken = 0.001;
+    // a cloud bounced on too many times in a row turns puffy, so nobody can wait in one place forever
+    this.streak = p.id === this.lastLand ? this.streak + 1 : 1;
+    this.lastLand = p.id;
+    if (this.streak >= 5 && (p.kind === 'cloud' || p.kind === 'drift')) { p.kind = 'puff'; p.vx = 0; p.spring = false; }
   }
 
   /** First bounce: launches the bun from the starting cloud. */

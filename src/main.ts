@@ -52,7 +52,7 @@ function banner(text: string) { const b = $('banner'); b.textContent = text; b.c
 function hud() {
   $('height').textContent = String(sky.meters);
   $('stars').textContent = String(sky.stars);
-  $('best').textContent = `Best ${Math.max(store.best, sky.score)}`;
+  $('best').textContent = `Best ${Math.max(store.best, sky.score)} pts`;
 }
 function burst(x: number, y: number, col: string, n: number) {
   for (let i = 0; i < n; i++) {
@@ -99,7 +99,7 @@ function openMenu() {
   $('hud').hidden = true;
   const got = SKINS.filter(k => store.height >= k.at).length;
   $('buns-count').textContent = `${got}/${SKINS.length}`;
-  $('records').textContent = store.best ? `Best ${store.best} pts · highest ${store.height} m` : '';
+  $('records').textContent = store.best ? `Best score ${store.best} pts · highest ${store.height} m` : '';
   syncToggles();
   show('menu');
 }
@@ -175,7 +175,7 @@ window.addEventListener('keydown', e => {
     return;
   }
   const d = dirOf(k);
-  if (d) { e.preventDefault(); keys.add(d); go(); steer(); }
+  if (d) { e.preventDefault(); keys.add(d); steer(); }
   else if (k === ' ' || k === 'arrowup' || k === 'w') { e.preventDefault(); go(); }
 });
 window.addEventListener('keyup', e => { const d = dirOf(e.key.toLowerCase()); if (d) { keys.delete(d); steer(); } });

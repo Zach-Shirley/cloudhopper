@@ -17,8 +17,14 @@ function pilot(s: Sky) {
     if (s.vy === BOUNCE || s.squash === 1) { base = s.y + 16; pick(); }
     if (!target || !s.plats.includes(target)) pick();
     // falling past the target (after a spring or balloon): aim for the next chain cloud below instead
-    if (s.vy > 0 && target && target.y < s.y + 16) {
-      const below = s.plats.filter(p => p.chain && p.y > s.y + 16 && p.y < s.camY + s.view).sort((a, b) => a.y - b.y)[0];
+    // rising past the target (spring or balloon): pick the cloud just under where the bounce will peak
+    if (s.vy < 0 && target && target.y > s.y + 16 && s.balloon <= 0) {
+      const apex = s.y - (s.vy * s.vy) / 3000;
+      const land = s.plats.filter(p => p.chain && p.y > apex + 40).sort((a, b) => a.y - b.y)[0];
+      if (land) target = land;
+    }
+    if (s.vy > 0 && target && (target.y < s.y + 16 || target.y > s.camY + s.view - 10)) {
+      const below = s.plats.filter(p => p.chain && p.y > s.y + 16 && p.y < s.camY + s.view - 10).sort((a, b) => a.y - b.y)[0];
       if (below) target = below;
     }
     if (!target) { s.steer = 0; return; }
@@ -111,9 +117,22 @@ describe('fair skies', () => {
     const chain = s.plats.filter(p => p.chain).sort((a, b) => b.y - a.y);
     for (const st of s.plats.filter(p => p.kind === 'storm')) {
       const above = chain.find(c => c.y < st.y)!, below = [...chain].reverse().find(c => c.y > st.y)!;
-      expect(Math.abs(wrapDx(st.x, above.x))).toBeGreaterThanOrEqual(105);
-      expect(Math.abs(wrapDx(st.x, below.x))).toBeGreaterThanOrEqual(105);
+      expect(Math.abs(wrapDx(st.x, above.x))).toBeGreaterThanOrEqual(90);
+      expect(Math.abs(wrapDx(st.x, below.x))).toBeGreaterThanOrEqual(90);
     }
+  });
+  it('storm clouds do show up higher in the sky', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const s = new Sky(seed);
+      s.camY = -PX(1000); s.fill();
+      expect(s.plats.filter(p => p.kind === 'storm').length).toBeGreaterThanOrEqual(2);
+    }
+  });
+  it('a cloud bounced on five times in a row turns puffy, so idling ends', () => {
+    const s = new Sky(9);
+    s.start();
+    run(s, 30);
+    expect(s.alive).toBe(false);
   });
   for (const seed of [21, 22, 23]) {
     it(`a simple pilot climbs past 1000 m (seed ${seed})`, () => {
