@@ -4,7 +4,7 @@
 
 A springy steamed bun bounces up an endless sky. It bounces by itself every time it lands on a cloud. You steer it left and right, and the sky wraps around at the sides. Climb from a blue meadow sky through a pink sunset and purple twilight into starlight and a moonlit garden. Puffy clouds break, drifting clouds slide, spring leaves launch you, balloons float you up, and grumpy storm clouds zap you unless you land right on top of them. Climbing higher bakes new buns to bounce with.
 
-**Play:** https://cloudhopper.vercel.app · also in the [Foundry Arcade](https://foundry-arcade.vercel.app)
+**Play:** https://cloudhopper-bun.vercel.app · also in the [Foundry Arcade](https://foundry-arcade.vercel.app)
 
 ![Cloudhopper: the bun bouncing between clouds in the sunset zone](docs/screenshot.png)
 
